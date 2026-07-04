@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suheb — Digital Marketing Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c; --surface:#151517; --surface-2:#1c1c1f; --line:#2a2a2e;
+    --ink:#f6f6f4; --ink-dim:#a4a4a0; --ink-faint:#686864;
+    --red:#e6362a; --red-soft:rgba(230,54,42,.12);
+    --mono:'JetBrains Mono',monospace; --head:'Space Grotesk',sans-serif; --body:'Inter',sans-serif;
+    --ease:cubic-bezier(.16,.84,.44,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;} img{max-width:100%;display:block;}
+  ::selection{background:var(--red);color:#fff;}
+
+  /* NAV — floating capsule */
+  .nav-shell{position:fixed;top:22px;left:0;right:0;z-index:60;display:flex;justify-content:center;pointer-events:none;}
+  .nav{pointer-events:auto;display:flex;align-items:center;gap:6px;background:rgba(21,21,23,.7);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:100px;padding:8px 8px 8px 20px;
+    transform:translateY(-90px);animation:navDrop .8s var(--ease) .2s forwards;}
+  @keyframes navDrop{to{transform:translateY(0);}}
+  .nav .brand{font-family:var(--head);font-weight:600;font-size:14px;margin-right:12px;white-space:nowrap;}
+  .nav a{font-size:13px;color:var(--ink-dim);text-decoration:none;padding:9px 14px;border-radius:100px;transition:.3s;white-space:nowrap;}
+  .nav a:hover{color:var(--ink);background:var(--surface-2);}
+  .nav .cta{background:var(--red);color:#fff;padding:9px 18px;border-radius:100px;font-size:13px;font-weight:500;}
+  .nav .cta:hover{background:#ff4433;}
+  @media(max-width:880px){ .nav a:not(.cta){display:none;} .nav{padding:8px 8px 8px 18px;} }
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  section{padding:80px 0;position:relative;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:block;}
+
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .stagger>*{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+  .stagger.in>*{opacity:1;transform:translateY(0);}
+  .stagger.in>*:nth-child(1){transition-delay:0s;} .stagger.in>*:nth-child(2){transition-delay:.08s;}
+  .stagger.in>*:nth-child(3){transition-delay:.16s;} .stagger.in>*:nth-child(4){transition-delay:.24s;}
+  .stagger.in>*:nth-child(5){transition-delay:.32s;}
+
+  /* HERO */
+  .hero{padding:130px 0 60px;}
+  .hero-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:44px;align-items:center;}
+  @media(max-width:900px){ .hero-grid{grid-template-columns:1fr;gap:32px;} .hero{padding:120px 0 40px;} }
+  .hero h1{font-family:var(--head);font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 26px;}
+  .hero h1 span{color:var(--red);}
+  .hero .sub{font-size:18px;line-height:1.7;color:var(--ink-dim);max-width:52ch;margin:0 0 36px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{font-family:var(--body);font-weight:600;font-size:14.5px;padding:15px 28px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.3s var(--ease);}
+  .btn-primary{background:var(--red);color:#fff;}
+  .btn-primary:hover{background:#ff4433;transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(230,54,42,.5);}
+  .btn-outline{border:1px solid var(--line);color:var(--ink);}
+  .btn-outline:hover{border-color:var(--ink-dim);transform:translateY(-3px);}
+  .hero-photo{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--surface);}
+  .hero-photo img{width:100%;filter:grayscale(.5) contrast(1.05);transition:filter .5s;}
+  .hero-photo:hover img{filter:grayscale(0) contrast(1.02);}
+  .hero-photo .badge{position:absolute;bottom:16px;left:16px;right:16px;background:rgba(10,10,10,.72);backdrop-filter:blur(8px);border-radius:12px;padding:12px 16px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);display:flex;justify-content:space-between;}
+  .hero-photo .badge b{color:var(--ink);}
+
+  /* MARQUEE */
+  .marquee-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--surface);}
+  .marquee{display:inline-block;padding:16px 0;animation:mq 30s linear infinite;font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);}
+  .marquee-wrap:hover .marquee{animation-play-state:paused;}
+  .marquee span{margin:0 34px;}
+  .marquee b{color:var(--red);}
+  @keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .sec-title{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:34px;flex-wrap:wrap;gap:16px;}
+  .sec-title h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,4vw,46px);margin:0;letter-spacing:-.01em;}
+  .sec-title .count{font-family:var(--mono);font-size:12px;color:var(--ink-faint);}
+
+  /* ABOUT */
+  .about-wrap{display:grid;grid-template-columns:1fr;gap:22px;}
+  .about-lede{font-family:var(--head);font-size:clamp(22px,2.6vw,32px);line-height:1.5;font-weight:500;max-width:26ch;color:var(--ink);}
+  .about-lede em{color:var(--red);font-style:normal;}
+  .about-body{color:var(--ink-dim);font-size:16px;line-height:1.85;max-width:70ch;}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:26px;}
+  @media(max-width:700px){ .stat-row{grid-template-columns:1fr;} }
+  .stat-card{background:var(--bg);padding:30px 26px;transition:background .3s;}
+  .stat-card:hover{background:var(--surface);}
+  .stat-card .n{font-family:var(--head);font-size:38px;font-weight:700;color:var(--red);display:block;}
+  .stat-card .l{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;margin-top:6px;display:block;}
+
+  /* SERVICES cards */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media(max-width:900px){ .svc-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:600px){ .svc-grid{grid-template-columns:1fr;} }
+  .svc-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px 26px;transition:.35s var(--ease);position:relative;overflow:hidden;}
+  .svc-card:hover{border-color:var(--red);transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(0,0,0,.6);}
+  .svc-card .idx{font-family:var(--mono);font-size:12px;color:var(--ink-faint);}
+  .svc-card h3{font-family:var(--head);font-size:19px;font-weight:600;margin:16px 0 10px;}
+  .svc-card p{font-size:14px;color:var(--ink-dim);line-height:1.7;margin:0 0 14px;}
+  .svc-card .stk{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--line);padding-top:12px;}
+
+  /* WORK — alternating rows */
+  .work-item{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:36px 0;border-bottom:1px solid var(--line);}
+  .work-item:first-child{padding-top:0;}
+  .work-item:last-child{border-bottom:none;}
+  .work-item.rev .work-media{order:2;}
+  .work-item.rev .work-info{order:1;}
+  @media(max-width:900px){ .work-item{grid-template-columns:1fr;gap:28px;} .work-item.rev .work-media{order:1;} .work-item.rev .work-info{order:2;} }
+  .work-media{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:var(--surface);}
+  .work-media img{width:100%;filter:grayscale(.65) contrast(1.06);transition:filter .5s,transform .6s var(--ease);}
+  .work-media:hover img{filter:grayscale(.1) contrast(1.02);transform:scale(1.03);}
+  .work-media .num{position:absolute;top:16px;left:16px;font-family:var(--head);font-size:15px;font-weight:700;background:var(--red);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .work-info .platform{font-family:var(--mono);font-size:11px;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;display:block;}
+  .work-info h3{font-family:var(--head);font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:0 0 16px;}
+  .metric-row{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap;}
+  .metric-row .from{font-family:var(--mono);font-size:14px;color:var(--ink-faint);text-decoration:line-through;}
+  .metric-row .to{font-family:var(--head);font-size:26px;font-weight:700;color:var(--ink);}
+  .metric-lbl{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:18px;}
+  .work-info p.desc{color:var(--ink-dim);font-size:14.5px;line-height:1.8;margin:0 0 20px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .chip{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);border-radius:100px;padding:6px 12px;color:var(--ink-dim);}
+  .link-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .link-btn{font-family:var(--body);font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:100px;padding:9px 16px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.3s;}
+  .link-btn:hover{border-color:var(--red);color:var(--red);background:var(--red-soft);}
+
+  .mini-gallery{display:flex;gap:10px;margin-top:14px;}
+  .mini-shot{flex:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;}
+  .mini-shot img{width:100%;filter:grayscale(.65) contrast(1.06);transition:filter .5s,transform .6s var(--ease);}
+  .mini-shot:hover img{filter:grayscale(.1) contrast(1.02);transform:scale(1.05);}
+  .mini-shot .lbl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font-family:var(--mono);font-size:9.5px;color:#fff;padding:6px 10px 4px;text-transform:uppercase;letter-spacing:.04em;}
+
+  .ads-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;margin-top:6px;}
+  .ads-table th{text-align:left;color:var(--ink-faint);font-weight:500;padding:10px 4px;border-bottom:1px solid var(--line);text-transform:uppercase;font-size:9.5px;letter-spacing:.05em;}
+  .ads-table td{padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink-dim);}
+  .ads-table td.hi{color:var(--red);font-weight:700;}
+
+  /* SKILLS chips */
+  .skill-groups{display:flex;flex-direction:column;gap:14px;}
+  .skill-group{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);}
+  @media(max-width:700px){ .skill-group{grid-template-columns:1fr;gap:14px;} }
+  .skill-group h4{font-family:var(--head);font-size:15px;color:var(--red);margin:0;}
+  .chip-cloud{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip-cloud span{font-size:14px;background:var(--surface);border:1px solid var(--line);padding:9px 16px;border-radius:100px;transition:.25s;}
+  .chip-cloud span:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px);}
+
+  /* ARCHIVE */
+  .archive-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px;display:grid;grid-template-columns:100px 1fr;gap:28px;align-items:center;transition:.3s;}
+  .archive-card:hover{border-color:var(--red);}
+  .archive-card .yr{font-family:var(--head);font-size:30px;font-weight:700;color:var(--red);}
+  .archive-card h4{margin:0 0 8px;font-size:19px;font-family:var(--head);font-weight:600;}
+  .archive-card p{margin:0;color:var(--ink-dim);font-size:14.5px;line-height:1.7;}
+  @media(max-width:600px){ .archive-card{grid-template-columns:1fr;gap:12px;} }
+
+  /* CONTACT CTA */
+  .cta-block{background:linear-gradient(180deg,var(--surface),var(--bg));border:1px solid var(--line);border-radius:28px;padding:56px 40px;text-align:center;}
+  @media(max-width:700px){ .cta-block{padding:56px 24px;} }
+  .cta-block h2{font-family:var(--head);font-size:clamp(30px,5.5vw,58px);font-weight:700;margin:0 0 22px;letter-spacing:-.02em;}
+  .cta-block h2 span{color:var(--red);}
+  .cta-block p{color:var(--ink-dim);font-size:16px;margin:0 0 34px;}
+  .contact-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;}
+  .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;}
+
+  .lightbox{position:fixed;inset:0;background:rgba(6,6,6,.94);z-index:200;display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;pointer-events:none;transition:opacity .3s var(--ease);}
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox img{max-width:90vw;max-height:88vh;border-radius:12px;opacity:0;transform:scale(.96);transition:opacity .35s var(--ease) .05s,transform .35s var(--ease) .05s;}
+  .lightbox.open img{opacity:1;transform:scale(1);}
+  .lightbox .close{position:absolute;top:26px;right:32px;font-family:var(--mono);font-size:13px;letter-spacing:.05em;cursor:pointer;border:1px solid var(--line);border-radius:100px;padding:8px 16px;color:var(--ink);}
+
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
+</style>
+</head>
+<body>
+
+<div class="nav-shell">
+  <div class="nav">
+    <span class="brand">SUHEB</span>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="cta">Let's Talk</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Digital Marketing Specialist — Delhi, India</span>
+      <h1>Growth strategies that actually <span>show up</span> on Google.</h1>
+      <p class="sub">2+ years running SEO, Local SEO, Meta Ads, social growth and WordPress builds for brands that want real, measurable visibility online.</p>
+      <div class="btn-row">
+        <a href="#work" class="btn btn-primary">See My Work →</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://plain-apac-prod-public.komododecks.com/202607/04/JGLcyqBnQEDHEBeIcOxC/image.webp" alt="Suheb">
+      <div class="badge"><span>SEO + Meta Ads</span><b>XYZ GrowUp</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>DR.PATHCARES IG <b>200 → 6,700+</b> FOLLOWERS</span>
+    <span>DR.PATHCARES YT <b>20 → 3,490+</b> SUBSCRIBERS</span>
+    <span>DRPATHCAREPLUS FB <b>7,800+</b> FOLLOWERS</span>
+    <span>VR HEALTHY FB <b>7,100+</b> FOLLOWERS</span>
+    <span>MAHAVIR PHYSIO WORLD <b>5.0★ / 259 REVIEWS</b></span>
+    <span>META ADS <b>₹33.70</b> COST/LEAD</span>
+    <span>DR.PATHCARES IG <b>200 → 6,700+</b> FOLLOWERS</span>
+    <span>DR.PATHCARES YT <b>20 → 3,490+</b> SUBSCRIBERS</span>
+    <span>DRPATHCAREPLUS FB <b>7,800+</b> FOLLOWERS</span>
+    <span>VR HEALTHY FB <b>7,100+</b> FOLLOWERS</span>
+    <span>MAHAVIR PHYSIO WORLD <b>5.0★ / 259 REVIEWS</b></span>
+    <span>META ADS <b>₹33.70</b> COST/LEAD</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>About</h2><div class="count">01</div></div>
+    <div class="about-wrap reveal">
+      <p class="about-lede">I turn <em>local trust</em> into <em>organic growth</em> — one ranking, one lead, one review at a time.</p>
+      <p class="about-body">I'm a Digital Marketing Specialist based in Delhi. Over the last two years I've worked across multiple industries — from clinics and labs to local service businesses — where trust and visibility decide whether a customer calls or scrolls past. My work sits at the intersection of SEO, Local SEO/GMB, Meta Ads and website design — I've run Meta Ads campaigns for brands like VR Healthy and VseyeConnect, alongside building the sites and content that rank them organically.</p>
+      <div class="stat-row">
+        <div class="stat-card"><span class="n">2+ Yrs</span><span class="l">Hands-On Experience</span></div>
+        <div class="stat-card"><span class="n">5+</span><span class="l">Healthcare Brands Grown</span></div>
+        <div class="stat-card"><span class="n">6+</span><span class="l">Live Ad Accounts Managed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Services</h2><div class="count">02</div></div>
+    <div class="svc-grid stagger">
+      <div class="svc-card"><span class="idx">01</span><h3>SEO &amp; Local SEO</h3><p>Keyword research, on-page/technical fixes, GMB optimization, citation building, review velocity strategy.</p><div class="stk">GSC · SEMRUSH · AHREFS</div></div>
+      <div class="svc-card"><span class="idx">02</span><h3>Meta Ads Management</h3><p>Lead-gen and messaging campaigns end-to-end — targeting, creative testing, cost-per-lead optimization.</p><div class="stk">META BUSINESS SUITE</div></div>
+      <div class="svc-card"><span class="idx">03</span><h3>Social Media Management</h3><p>Organic growth strategy across Instagram, Facebook &amp; YouTube — content calendars, Reels-first approach.</p><div class="stk">IG · FB · YOUTUBE</div></div>
+      <div class="svc-card"><span class="idx">04</span><h3>WordPress Website Design</h3><p>Full builds and premium redesigns — booking forms, service pages, schema markup, local SEO metadata.</p><div class="stk">WORDPRESS · HTML/CSS</div></div>
+      <div class="svc-card"><span class="idx">05</span><h3>Local SEO / GMB Growth</h3><p>Full Google Business Profile management — reviews, photos, Q&amp;A, posts, citation audits, competitor tracking.</p><div class="stk">GMB · CITATIONS</div></div>
+      <div class="svc-card"><span class="idx">06</span><h3>Analytics &amp; Reporting</h3><p>Tracking setup and performance reporting so every rupee spent is accounted for.</p><div class="stk">GA4 · GTM · GSC</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Selected Work</h2><div class="count">03 / 05</div></div>
+
+    <div class="work-item reveal">
+      <div class="work-media"><span class="num">1</span><img src="https://plain-apac-prod-public.komododecks.com/202607/04/ineOzaGJ22l0FiqzWLz0/image.webp" alt="Dr Pathcares Instagram"></div>
+      <div class="work-info">
+        <span class="platform">Instagram + YouTube</span>
+        <h3>Dr. Pathcares</h3>
+        <div class="metric-row"><span class="from">200</span><span class="to">6,700+</span></div>
+        <div class="metric-lbl">Instagram Followers — 3–5 Months, 100% Organic</div>
+        <div class="metric-row"><span class="from">20</span><span class="to">3,490</span></div>
+        <div class="metric-lbl">YouTube Subscribers · 333 Videos Published</div>
+        <p class="desc">Grew both channels from near-zero with zero paid boost — pure content strategy and posting cadence for a pathology lab brand.</p>
+        <div class="chip-row"><span class="chip">Organic Growth</span><span class="chip">Content Strategy</span><span class="chip">Healthcare</span></div>
+        <div class="mini-gallery">
+          <div class="mini-shot"><img src="https://plain-apac-prod-public.komododecks.com/202607/04/5PQFC4ouiayv6XCNE5a3/image.webp" alt="Dr Pathcares YouTube channel"><span class="lbl">YouTube Channel</span></div>
+        </div>
+        <div class="link-row">
+          <a href="https://www.instagram.com/drpathcares/" target="_blank" rel="noopener" class="link-btn">Instagram ↗</a>
+          <a href="https://www.youtube.com/@dr.pathcares" target="_blank" rel="noopener" class="link-btn">YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item rev reveal">
+      <div class="work-media"><span class="num">2</span><img src="https://plain-apac-prod-public.komododecks.com/202607/04/pF3YIcB3cR8lpyvgh0Nh/image.webp" alt="DrPathCarePlus website"></div>
+      <div class="work-info">
+        <span class="platform">WordPress + Facebook</span>
+        <h3>DrPathCarePlus Labs</h3>
+        <div class="metric-row"><span class="to">7,800+</span></div>
+        <div class="metric-lbl">Facebook Followers</div>
+        <p class="desc">Designed and built the full WordPress website — booking flow, health packages, city-wise service pages — for a lab operating across 95+ cities in India.</p>
+        <div class="chip-row"><span class="chip">WordPress</span><span class="chip">Website Design</span><span class="chip">Facebook Growth</span></div>
+        <div class="mini-gallery">
+          <div class="mini-shot"><img src="https://plain-apac-prod-public.komododecks.com/202607/04/0LQprOGQMozFKgrjAXo0/image.webp" alt="DrPathCarePlus Facebook page"><span class="lbl">Facebook Page</span></div>
+        </div>
+        <div class="link-row">
+          <a href="https://drpathcareplus.com/" target="_blank" rel="noopener" class="link-btn">Website ↗</a>
+          <a href="https://www.facebook.com/dr.pathcarepluslabs" target="_blank" rel="noopener" class="link-btn">Facebook ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="work-media"><span class="num">3</span><img src="https://plain-apac-prod-public.komododecks.com/202607/04/2TqIAXrnNNFY7aOUN3pO/image.webp" alt="VR Healthy website"></div>
+      <div class="work-info">
+        <span class="platform">Website + Facebook</span>
+        <h3>VR Healthy</h3>
+        <div class="metric-row"><span class="to">7,100+</span></div>
+        <div class="metric-lbl">Facebook Followers</div>
+        <p class="desc">Full website redesign for a multi-specialty healthcare brand (Ophthalmology, Proctology, Urology, Aesthetic) — clean, conversion-focused lead capture.</p>
+        <div class="chip-row"><span class="chip">Website Redesign</span><span class="chip">Lead Gen</span><span class="chip">Multi-Specialty</span></div>
+        <div class="mini-gallery">
+          <div class="mini-shot"><img src="https://plain-apac-prod-public.komododecks.com/202607/04/pomVYOK8VE29DbiFVroQ/image.webp" alt="VR Healthy Facebook page"><span class="lbl">Facebook Page</span></div>
+        </div>
+        <div class="link-row">
+          <a href="https://vrhealthy.co.in/" target="_blank" rel="noopener" class="link-btn">Website ↗</a>
+          <a href="https://www.facebook.com/vrhealthy01" target="_blank" rel="noopener" class="link-btn">Facebook ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item rev reveal">
+      <div class="work-media"><span class="num">4</span><img src="https://plain-apac-prod-public.komododecks.com/202607/04/5Wtm6ioYqjyAePidzJlC/image.webp" alt="Mahavir Physio World website"></div>
+      <div class="work-info">
+        <span class="platform">Website + Google Business Profile</span>
+        <h3>Mahavir Physio World</h3>
+        <div class="metric-row"><span class="to">5.0★</span></div>
+        <div class="metric-lbl">259 Reviews · Ranking for "Physiotherapist in Muzaffarpur"</div>
+        <p class="desc">Complete website redesign plus ongoing Local SEO — citation building, review velocity, GMB posts and Q&amp;A management. Working toward 200 organic calls/month.</p>
+        <div class="chip-row"><span class="chip">Local SEO</span><span class="chip">GMB Optimization</span><span class="chip">Website Design</span></div>
+        <div class="mini-gallery">
+          <div class="mini-shot"><img src="https://plain-apac-prod-public.komododecks.com/202607/04/yskkstKsbbmOc9AOvYzy/image.webp" alt="Mahavir Physio World GMB profile"><span class="lbl">Live GMB Profile</span></div>
+        </div>
+        <div class="link-row">
+          <a href="https://mahavirphysioworld.com/" target="_blank" rel="noopener" class="link-btn">Website ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="work-media"><span class="num">5</span><img src="https://plain-apac-prod-public.komododecks.com/202607/04/HEZVyOZNieJfTIMaLPE0/image.webp" alt="Meta Ads Manager results"></div>
+      <div class="work-info">
+        <span class="platform">Meta Ads Manager</span>
+        <h3>VseyeConnect — Meta Ads</h3>
+        <div class="metric-row"><span class="to">₹33.70</span></div>
+        <div class="metric-lbl">Lowest Cost Per Lead Achieved</div>
+        <p class="desc">Managed 6+ live campaigns simultaneously across cataract and Lasik verticals — testing lead forms vs. messaging objectives.</p>
+        <table class="ads-table">
+          <thead><tr><th>Campaign</th><th>Results</th><th>Cost/Result</th></tr></thead>
+          <tbody>
+            <tr><td>Cataract Surgery (7 Mar)</td><td class="hi">109 conv.</td><td>₹49.27</td></tr>
+            <tr><td>Lasik Form (11 Mar)</td><td class="hi">38 leads</td><td>₹33.70</td></tr>
+            <tr><td>Leads — Lasik (22 Feb)</td><td class="hi">94 conv.</td><td>₹41.69</td></tr>
+            <tr><td>Leads — Surat (20 Feb)</td><td class="hi">236 conv.</td><td>₹37.72</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Skills</h2><div class="count">04</div></div>
+    <div class="skill-groups reveal">
+      <div class="skill-group"><h4>SEO</h4><div class="chip-cloud"><span>Keyword Research</span><span>On-Page SEO</span><span>Off-Page SEO</span><span>Technical SEO</span><span>GMB Optimization</span></div></div>
+      <div class="skill-group"><h4>Paid Ads</h4><div class="chip-cloud"><span>Meta Business Suite</span><span>Lead Gen Campaigns</span><span>Campaign Optimization</span><span>Audience Targeting</span></div></div>
+      <div class="skill-group"><h4>Analytics</h4><div class="chip-cloud"><span>Google Analytics (GA4)</span><span>Google Search Console</span><span>Google Tag Manager</span><span>SEMrush &amp; Ahrefs</span></div></div>
+      <div class="skill-group"><h4>Build &amp; Content</h4><div class="chip-cloud"><span>WordPress</span><span>Social Media Management</span><span>Content Strategy</span><span>Basic Video Editing</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="wrap">
+    <div class="sec-title reveal"><h2>Project Archive</h2><div class="count">05</div></div>
+    <div class="archive-card reveal">
+      <div class="yr">2026</div>
+      <div><h4>Anshi Flowers Event &amp; Decoration</h4><p>Full website build for a Noida-based event decoration business — WhatsApp CTAs and a real photo gallery, built to convert local enquiries.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-block reveal">
+      <h2>Let's grow your <span>brand</span> next.</h2>
+      <p>SEO · Meta Ads · Local SEO · WordPress · Social Media</p>
+      <div class="contact-row">
+        <a href="mailto:suhebkhan865073@gmail.com" class="btn btn-primary">Email Me</a>
+        <a href="https://wa.me/918851457562" class="btn btn-outline" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 Suheb — Digital Marketing Specialist</span>
+    <span>Delhi, India</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="close" id="lbClose">Close ✕</div>
+  <img id="lbImg" src="" alt="Full size view">
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal, .stagger').forEach(el=>io.observe(el));
+
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  document.querySelectorAll('.work-media img, .mini-shot img').forEach(img=>{
+    img.addEventListener('click', ()=>{ lbImg.src = img.src; lightbox.classList.add('open'); });
+  });
+  function closeLb(){ lightbox.classList.remove('open'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) closeLb(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLb(); });
+</script>
+
+</body>
+</html>
